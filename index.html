@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Zihan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: #fdf6f9;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 560px;
+    text-align: center;
+    position: relative;
+  }
+
+  .petals {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    width: 8px; height: 12px;
+    border-radius: 50% 50% 50% 0;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 0.7; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .to-label {
+    font-weight: 300;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #b39aaa;
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: #2c1a24;
+    line-height: 1.1;
+    margin-bottom: 0.25rem;
+    animation: fadeUp 0.9s ease 0.1s both;
+  }
+
+  .heart-row {
+    font-size: 20px;
+    color: #e8a0b4;
+    margin: 0.75rem 0 1.5rem;
+    animation: fadeUp 0.9s ease 0.2s both;
+  }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: #e2c9d4;
+    margin: 0 auto 1.75rem;
+    animation: expand 1s ease 0.3s both;
+  }
+
+  @keyframes expand {
+    from { width: 0; opacity: 0; }
+    to   { width: 60px; opacity: 1; }
+  }
+
+  .letter {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: #6b4a5a;
+    line-height: 1.9;
+    margin-bottom: 2rem;
+    animation: fadeUp 1s ease 0.4s both;
+  }
+
+  .letter strong {
+    font-style: normal;
+    font-weight: 700;
+    color: #2c1a24;
+  }
+
+  .confession {
+    background: #fff0f5;
+    border: 1px solid #f0d5e2;
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.75rem;
+    animation: fadeUp 1s ease 0.55s both;
+  }
+
+  .confession p {
+    font-size: 14px;
+    color: #6b4a5a;
+    line-height: 1.8;
+    font-style: italic;
+  }
+
+  .confession p span {
+    color: #2c1a24;
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  .sign {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: #b39aaa;
+    animation: fadeUp 1s ease 0.7s both;
+  }
+
+  .sign strong {
+    font-weight: 400;
+    font-style: italic;
+    color: #6b4a5a;
+    font-size: 17px;
+  }
+
+  /* Music Player */
+  .music-player {
+    margin: 1.75rem auto 0;
+    max-width: 360px;
+    background: #fff0f5;
+    border: 1px solid #f0d5e2;
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+    animation: fadeUp 1s ease 0.75s both;
+  }
+
+  .music-label {
+    font-size: 11px;
+    color: #b39aaa;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .music-song {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: #2c1a24;
+    margin-bottom: 0.9rem;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .play-btn {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: 1px solid #e2c9d4;
+    background: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+
+  .play-btn:hover { background: #fce8ef; }
+  .play-btn svg { width: 15px; height: 15px; fill: #6b4a5a; }
+
+  .progress-wrap { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+
+  .progress-bar {
+    width: 100%; height: 3px;
+    background: #e2c9d4;
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #d4789a;
+    border-radius: 2px;
+    transition: width 0.3s linear;
+  }
+
+  .time-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #b39aaa;
+  }
+
+  .btn-wa {
+    margin-top: 1.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 28px;
+    border: 1px solid #e2c9d4;
+    border-radius: 10px;
+    background: transparent;
+    color: #2c1a24;
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+    animation: fadeUp 1s ease 0.9s both;
+  }
+
+  .btn-wa:hover { background: #fff0f5; }
+  .wa-icon { width: 16px; height: 16px; flex-shrink: 0; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="petals" id="petals"></div>
+
+<div class="page">
+  <div class="content">
+    <p class="to-label">sebuah surat untuk</p>
+    <h1 class="name">Zihan</h1>
+    <div class="heart-row">♡ &nbsp; ♡ &nbsp; ♡</div>
+    <div class="divider"></div>
+
+    <div class="letter">
+      Maaf karena tanpa sadar aku terlalu dekat,<br>
+      padahal aku tahu kita <strong>bukan siapa-siapa</strong>.<br><br>
+      Dan maaf juga... karena diam-diam aku cemburu,<br>
+      padahal aku <strong>tidak punya hak</strong> untuk itu.
+    </div>
+
+    <div class="confession">
+      <p>
+        Entah sejak kapan kamu jadi hal yang aku pikirkan.<br>
+        Mungkin itu salahku — yang terlalu <span>memperhatikan</span>,<br>
+        terlalu <span>berharap</span>, terlalu <span>merasa</span>.<br><br>
+        Kamu tidak salah. Ini memang tentang aku.
+      </p>
+    </div>
+
+    <div class="confession" style="animation-delay: 0.65s;">
+      <p>
+        Yang aku mau sebenarnya sederhana —<br>
+        aku ingin pertemanan kita <span>kembali seperti dulu</span>.<br><br>
+        Yang asik, yang ramai, yang nggak canggung.<br>
+        Di mana kita bisa ketawa bareng lagi<br>
+        tanpa ada yang harus disembunyikan.<br><br>
+        Aku harap kita bisa saling <span>memaafkan</span>,<br>
+        dan mulai lagi dari awal yang lebih baik. 🤍
+      </p>
+    </div>
+
+    <p class="sign">
+      dengan tulus,<br>
+      <strong>seseorang yang sedang belajar sadar diri</strong>
+    </p>
+
+    <!-- Music Player -->
+    <div class="music-player">
+      <p class="music-label">♪ &nbsp; sedang diputar</p>
+      <p class="music-song">Untuk Mencintaimu</p>
+      <div class="controls">
+        <button class="play-btn" id="playBtn" onclick="togglePlay()">
+          <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progressBar" onclick="seek(event)">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="time-row">
+            <span id="currentTime">0:00</span>
+            <span id="duration">0:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a class="btn-wa" href="https://wa.me/6281376454260" target="_blank">
+      <svg class="wa-icon" viewBox="0 0 24 24" fill="none">
+        <path d="M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.893c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652c1.746.943 3.71 1.444 5.71 1.445h.006c6.585 0 11.946-5.336 11.949-11.896.002-3.176-1.24-6.165-3.48-8.448z" fill="#25D366"/>
+        <path d="M12.045 21.785h-.005c-1.774 0-3.513-.476-5.031-1.37l-.361-.214-3.741.977.997-3.648-.235-.374a9.869 9.869 0 01-1.515-5.263c.003-5.456 4.448-9.893 9.914-9.893 2.648 0 5.136 1.03 7.006 2.898a9.825 9.825 0 012.898 6.993c-.003 5.456-4.449 9.894-9.927 9.894zm5.44-7.408c-.299-.149-1.765-.868-2.038-.968-.273-.099-.472-.149-.671.15-.198.298-.769.968-.942 1.167-.174.198-.347.223-.646.074-.299-.149-1.261-.464-2.401-1.48-.887-.791-1.486-1.767-1.66-2.065-.173-.299-.018-.46.13-.608.134-.134.299-.348.448-.522.15-.174.199-.299.299-.498.099-.198.05-.373-.025-.522-.075-.149-.671-1.612-.919-2.207-.242-.579-.488-.5-.671-.51-.173-.008-.372-.01-.571-.01-.199 0-.522.074-.795.373-.273.298-1.044 1.02-1.044 2.484 0 1.463 1.069 2.877 1.218 3.075.149.199 2.105 3.201 5.099 4.489.712.307 1.267.49 1.7.627.715.227 1.366.195 1.88.118.574-.085 1.765-.72 2.014-1.415.248-.695.248-1.29.173-1.415-.074-.124-.273-.199-.572-.348z" fill="#fff"/>
+      </svg>
+      ketik disini untuk mengirim balasan
+    </a>
+  </div>
+</div>
+
+<script>
+  const colors = ['#f4a7b9','#f9c4d2','#fad4e0','#e8c4de','#c9b8e8'];
+  const petalsEl = document.getElementById('petals');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = (5 + Math.random() * 6) + 's';
+    p.style.animationDelay = (Math.random() * 8) + 's';
+    p.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+    petalsEl.appendChild(p);
+  }
+
+  const audio = new Audio('Untuk_Mencintaimu.mp3');
+  let playing = false;
+
+  const playIcon = document.getElementById('playIcon');
+  const progressFill = document.getElementById('progressFill');
+  const currentTimeEl = document.getElementById('currentTime');
+  const durationEl = document.getElementById('duration');
+
+  function fmt(s) {
+    if (isNaN(s)) return '0:00';
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return m + ':' + (sec < 10 ? '0' : '') + sec;
+  }
+
+  audio.addEventListener('loadedmetadata', () => {
+    durationEl.textContent = fmt(audio.duration);
+  });
+
+  audio.addEventListener('timeupdate', () => {
+    if (!audio.duration) return;
+    progressFill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+    currentTimeEl.textContent = fmt(audio.currentTime);
+  });
+
+  audio.addEventListener('ended', () => {
+    playing = false;
+    playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+    progressFill.style.width = '0%';
+    currentTimeEl.textContent = '0:00';
+  });
+
+  function togglePlay() {
+    if (playing) {
+      audio.pause();
+      playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+    } else {
+      audio.play().catch(() => {});
+      playIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+    }
+    playing = !playing;
+  }
+
+  function seek(e) {
+    const bar = document.getElementById('progressBar');
+    const rect = bar.getBoundingClientRect();
+    const pct = (e.clientX - rect.left) / rect.width;
+    if (audio.duration) audio.currentTime = pct * audio.duration;
+  }
+</script>
+</body>
+</html>
